@@ -1,13 +1,28 @@
+
 import { NavLink } from 'react-router-dom'
-import { ChevronRight, ShieldCheck } from 'lucide-react'
+import { ChevronRight, ShieldCheck, LogOut } from 'lucide-react'
 import { NAV_SECTIONS } from '../../config/navigation.js'
 import { useAppData } from '../../context/appDataContext.js'
-import { DEMO_BUSINESS } from '../../data/demoData.js'
 import Avatar from '../ui/Avatar.jsx'
 import BrandMark from '../ui/BrandMark.jsx'
 
 export default function Sidebar({ open, onClose }) {
   const { isDemo } = useAppData()
+
+  let user = {}
+  try {
+    user = JSON.parse(localStorage.getItem('vyora_user') || '{}')
+  } catch {
+    user = {}
+  }
+
+  function handleLogout() {
+    if (!window.confirm('Are you sure you want to log out of VYORA?')) return
+
+    localStorage.removeItem('vyora_token')
+    localStorage.removeItem('vyora_user')
+    window.location.replace('/')
+  }
 
   return (
     <>
@@ -58,16 +73,40 @@ export default function Sidebar({ open, onClose }) {
 
         <div className="sidebar-footer">
           <div className="sidebar-shop">
-            <Avatar name={DEMO_BUSINESS.owner} />
+            <Avatar name={user.name || 'Account'} />
             <div className="sidebar-shop-text">
-              <span className="sidebar-shop-name">{DEMO_BUSINESS.name}</span>
-              <span className="sidebar-shop-area">{DEMO_BUSINESS.area}</span>
+              <span className="sidebar-shop-name">
+                {user.businessName || 'Your Business'}
+              </span>
+              <span className="sidebar-shop-area">
+                {user.email || 'Business account'}
+              </span>
             </div>
           </div>
+
           <p className="sidebar-note">
             <ShieldCheck aria-hidden="true" />
-            {isDemo ? 'Demo data · not your shop records' : 'Connected to your shop data'}
+            {isDemo ? 'Demo data unavailable' : 'Connected to your shop data'}
           </p>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="nav-link"
+            style={{
+              width: '100%',
+              marginTop: 14,
+              border: '1px solid #eadffb',
+              background: 'transparent',
+              color: '#dc4545',
+              cursor: 'pointer',
+              font: 'inherit',
+              textAlign: 'left'
+            }}
+          >
+            <LogOut aria-hidden="true" />
+            <span>Logout</span>
+          </button>
         </div>
       </aside>
     </>
