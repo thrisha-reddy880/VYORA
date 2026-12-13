@@ -106,9 +106,21 @@ export function daysUntil(value) {
 }
 
 /** Greeting for the dashboard header. */
-export function greetingForNow(date = new Date()) {
-  const hour = date.getHours()
+export function getGreeting() {
+  const hour = new Date().getHours()
+
   if (hour < 12) return 'Good morning'
   if (hour < 17) return 'Good afternoon'
   return 'Good evening'
+}
+
+export function getUserGreeting() {
+  let user = {}
+  try {
+    user = JSON.parse(localStorage.getItem('vyora_user') || '{}')
+  } catch {
+    user = {}
+  }
+  const firstName = user.name?.trim()?.split(/\s+/)[0] || 'there'
+  return `${getGreeting()}, ${firstName}`
 }

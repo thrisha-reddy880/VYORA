@@ -1,3 +1,4 @@
+
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -17,8 +18,7 @@ import EmptyState from '../components/ui/EmptyState.jsx'
 import { StatSkeleton, TableSkeleton } from '../components/ui/LoadingState.jsx'
 import StatCard from '../components/ui/StatCard.jsx'
 import { useAppData } from '../context/appDataContext.js'
-import { DEMO_BUSINESS } from '../data/demoData.js'
-import { formatDate, formatLongDate, formatRelativeDay, greetingForNow } from '../utils/date.js'
+import { formatDate, formatLongDate, formatRelativeDay, getGreeting } from '../utils/date.js'
 import { formatCurrency, formatNumber, formatPercent } from '../utils/format.js'
 import {
   getLowStockProducts,
@@ -31,12 +31,24 @@ import {
 export default function Dashboard() {
   const { products, sales, expenses, isLoading } = useAppData()
 
+  // Get the currently logged-in user's details.
+  let user = {}
+  try {
+    user = JSON.parse(localStorage.getItem('vyora_user') || '{}')
+  } catch {
+    user = {}
+  }
+
+  const ownerFirstName = user.name?.trim()?.split(/\s+/)[0] || 'there'
+  const businessName = user.businessName?.trim() || 'Your Business'
+
   const view = useMemo(() => {
     const today = getTodaySnapshot(sales, expenses)
     const week = getWeeklySeries(sales, expenses)
     const yesterday = week[week.length - 2] ?? { sales: 0, expenses: 0 }
     const weekSales = week.reduce((total, day) => total + day.sales, 0)
     const lowStock = getLowStockProducts(products)
+
     return {
       today,
       week,
@@ -50,20 +62,20 @@ export default function Dashboard() {
   }, [products, sales, expenses])
 
   const { today, lowStock } = view
-  const ownerFirstName = DEMO_BUSINESS.owner.split(' ')[0]
 
   return (
     <>
       <div className="dash-hero">
         <div className="dash-hero-text">
           <h1 className="dash-greeting">
-            {greetingForNow()}, {ownerFirstName}
+            {getGreeting()}, {ownerFirstName}
           </h1>
           <p className="dash-date">
             <CalendarDays aria-hidden="true" />
-            {formatLongDate()} · {DEMO_BUSINESS.name}
+            {formatLongDate()} · {businessName}
           </p>
         </div>
+
         <div className="dash-hero-actions">
           <Link to="/sales" className="btn btn-primary">
             <Plus aria-hidden="true" />
