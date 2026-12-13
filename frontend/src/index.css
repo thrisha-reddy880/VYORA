@@ -1,0 +1,243 @@
+/* ============================================================
+   VYORA — design tokens & base styles
+   Light, calm, premium. White surfaces with purple/indigo accents.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --brand-50: #f6f4ff;
+  --brand-100: #ece7fe;
+  --brand-200: #dcd2fd;
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #7c3aed;
+  --brand-600: #6d28d9;
+  --brand-700: #5b21b6;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+
+  /* Text */
+  --ink: #14131f;
+  --ink-soft: #34324a;
+  --muted: #6a6880;
+  --muted-soft: #918ea6;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --canvas: #f7f7fc;
+  --line: #eceaf5;
+  --line-strong: #dedbe9;
+
+  /* Status */
+  --success: #0f8a5f;
+  --success-bg: #e8f7ef;
+  --warning: #a9600a;
+  --warning-bg: #fdf2e3;
+  --danger: #c62f24;
+  --danger-bg: #fdeeec;
+  --info: #4f46e5;
+  --info-bg: #eef0fe;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 2px rgba(20, 19, 31, 0.05);
+  --shadow-md: 0 1px 2px rgba(20, 19, 31, 0.04), 0 14px 30px -22px rgba(53, 38, 110, 0.45);
+  --shadow-lg: 0 24px 60px -32px rgba(53, 38, 110, 0.45);
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --topbar-height: 70px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', 'Noto Sans Telugu', 'Nirmala UI', sans-serif;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand-600);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--brand-700);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+
+/* Slim scrollbars keep long tables feeling light */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d6e8 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d9d6e8;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- small utilities ---------- */
+.u-muted {
+  color: var(--muted);
+}
+
+.u-soft {
+  color: var(--muted-soft);
+}
+
+.u-small {
+  font-size: 13px;
+}
+
+.u-tiny {
+  font-size: 11.5px;
+}
+
+.u-nowrap {
+  white-space: nowrap;
+}
+
+.u-right {
+  text-align: right;
+}
+
+.u-center {
+  text-align: center;
+}
+
+.u-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-positive {
+  color: var(--success);
+}
+
+.u-negative {
+  color: var(--danger);
+}
+
+.u-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

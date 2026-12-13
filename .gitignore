@@ -1,0 +1,27 @@
+
+# Dependencies
+**/node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+**/dist/
+**/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local databases and uploads
+*.sqlite
+*.db
+uploads/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+mongod.cfg.backup
